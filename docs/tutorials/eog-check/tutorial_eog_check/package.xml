@@ -3,7 +3,7 @@
 <package format="3">
   <name>tutorial_eog_check</name>
   <version>0.1.0</version>
-  <description>Tutorial: detect eye blinks on the frontal channels and publish them as NeuroEvent.</description>
+  <description>Tutorial: detect eye blinks on the frontal channels (after a 1-10 Hz filter chain) and publish them as NeuroEvent.</description>
   <maintainer email="paolo.forin@phd.unipd.it">Paolo Forin</maintainer>
   <license>Apache-2.0</license>
 
@@ -12,6 +12,8 @@
   <depend>rclcpp</depend>
   <depend>ros2neuro_msgs</depend>
 
+  <exec_depend>ros2neuro_filters</exec_depend>
+  <exec_depend>ros2neuro_filters_butterworth</exec_depend>
   <exec_depend>launch_xml</exec_depend>
   <exec_depend>launch_ros</exec_depend>
 

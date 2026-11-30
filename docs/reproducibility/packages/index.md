@@ -150,7 +150,7 @@ The test models are trained on a handful of trials: **their accuracy means nothi
 
 * **Trigger channel** (`check_acquisition`, line `KNOWN`): the GDF has a trigger channel that is all 0; the acquisition publishes -2147483648 for every sample (`XDFDevice` converts the float trigger channel of this GDF to int32 wrongly). The EEG is exact. It is a KNOWN line, not a failure; when it is fixed the line becomes PASS.
 * **The deep network cannot be redone with the `r2n` functions**: MATLAB checks the filter, the 512-sample window the network reads and the session; the network is checked in Python against PyTorch / braindecode.
-* **Found and fixed by these tests**: `ros2neuro_decoder` did not know `NeuroFeature::TYPE_MATRIX` in the `input.type` of a manifest, so the scikit-learn decoder could not load an FBCSP model in the real node (`DecoderManifest.cpp`).
+* **Found and fixed by these tests**: [`ros2neuro_decoder`](../../packages/decoder/index.md) did not know `NeuroFeature::TYPE_MATRIX` in the `input.type` of a manifest, so the scikit-learn decoder could not load an FBCSP model in the real node (`DecoderManifest.cpp`).
 * `filter_chain_node` declares `input_topic` and `output_topic` twice: `-p input_topic:=...` crashes it. The launchers remap the topics instead.
 
 

@@ -364,7 +364,7 @@ Click a name to jump to its dropdown; it opens by itself. Every dropdown starts 
     **Reproduces:** [control_feedback](../packages/control/feedback.md)
     **Takes → gives:** thresholds, values → winning class
 
-    The test `control_feedback` uses to decide a trial: a class is over its own threshold when `value + 1e-6 >= threshold` (in float32). When several are over, the highest wins. It is used to recompute Hit / Miss / Timeout from the integrated values.
+    The test [`control_feedback`](../packages/control/feedback.md) uses to decide a trial: a class is over its own threshold when `value + 1e-6 >= threshold` (in float32). When several are over, the highest wins. It is used to recompute Hit / Miss / Timeout from the integrated values.
 
     ```matlab
     --8<-- "files/r2n/r2n_threshold_winner.m"

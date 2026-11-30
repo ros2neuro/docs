@@ -5,7 +5,7 @@
 
 How the filters is checked: every filter is run by the real `filter_chain_node` and compared, sample by sample, with the same filter written with the native functions of MATLAB; three chains check the order and the state.
 
-| Test (`ros2neuro_devel_test`) | What it checks | Check | MATLAB functions | Python functions |
+| Test ([`ros2neuro_devel_test`](index.md)) | What it checks | Check | MATLAB functions | Python functions |
 |---|---|---|---|---|
 | `filters/single_filter/` | each of the nine filters alone | `check_filters_single` | [`r2n_dc`](../matlab.md#r2n_dc), [`r2n_car`](../matlab.md#r2n_car), [`r2n_laplacian`](../matlab.md#r2n_laplacian), [`r2n_window`](../matlab.md#r2n_window), [`r2n_butterworth`](../matlab.md#r2n_butterworth) | [`r2n_dc`](../python.md#r2n_dc), [`r2n_car`](../python.md#r2n_car), [`r2n_laplacian`](../python.md#r2n_laplacian), [`r2n_window`](../python.md#r2n_window), [`r2n_butterworth`](../python.md#r2n_butterworth) |
 | `filters/chain/` | three chains: hp-lp, hp-lp-laplacian, all | `check_filters_chains` | [`r2n_dc`](../matlab.md#r2n_dc), [`r2n_car`](../matlab.md#r2n_car), [`r2n_laplacian`](../matlab.md#r2n_laplacian), [`r2n_window`](../matlab.md#r2n_window), [`r2n_butterworth`](../matlab.md#r2n_butterworth) | [`r2n_dc`](../python.md#r2n_dc), [`r2n_car`](../python.md#r2n_car), [`r2n_laplacian`](../python.md#r2n_laplacian), [`r2n_window`](../python.md#r2n_window), [`r2n_butterworth`](../python.md#r2n_butterworth) |
@@ -107,7 +107,7 @@ configured with this plugin, produces the same output as a MATLAB reference filt
 
 1. `csv_publisher.py` streams `test/rawdata.csv` (32 EEG channels, sample-major) onto
    `/neurodata` as `NeuroFrame` messages, 32 samples/frame at 512 Hz.
-2. `filter_chain_node` applies `ros2neuro_filters_blackman/BlackmanFloat` and
+2. `filter_chain_node` applies [`ros2neuro_filters_blackman/BlackmanFloat`](../../packages/filters/blackman.md) and
    publishes on `/filter_chain/filtered`.
 3. `topic_saver.py` writes the filtered stream to `test/output_data.csv`.
 4. `compare_blackman.m` builds the reference 32-point Blackman window
@@ -239,7 +239,7 @@ configured with this plugin, produces the same output as a MATLAB reference filt
 
 1. `csv_publisher.py` streams `test/rawdata.csv` (32 EEG channels, sample-major) onto
    `/neurodata` as `NeuroFrame` messages, 32 samples/frame at 512 Hz.
-2. `filter_chain_node` applies `ros2neuro_filters_car/CarFloat` and publishes on
+2. `filter_chain_node` applies [`ros2neuro_filters_car/CarFloat`](../../packages/filters/car.md) and publishes on
    `/filter_chain/filtered`.
 3. `topic_saver.py` writes the filtered stream to `test/output_data.csv`.
 4. `compare_car.m` re-applies `x - mean(x, 2)` to `rawdata.csv` in MATLAB and compares
@@ -298,7 +298,7 @@ configured with this plugin, produces the same output as a MATLAB reference filt
 
 1. `csv_publisher.py` streams `test/rawdata.csv` (32 EEG channels, sample-major) onto
    `/neurodata` as `NeuroFrame` messages, 32 samples/frame at 512 Hz.
-2. `filter_chain_node` applies `ros2neuro_filters_dc/DcFloat` and publishes on
+2. `filter_chain_node` applies [`ros2neuro_filters_dc/DcFloat`](../../packages/filters/dc.md) and publishes on
    `/filter_chain/filtered`.
 3. `topic_saver.py` writes the filtered stream to `test/output_data.csv`.
 4. `compare_dc.m` re-applies the filter in MATLAB **block by block** (32 samples per
@@ -366,7 +366,7 @@ configured with this plugin, produces the same output as a MATLAB reference filt
 
 1. `csv_publisher.py` streams `test/rawdata.csv` (32 EEG channels, sample-major) onto
    `/neurodata` as `NeuroFrame` messages, 32 samples/frame at 512 Hz.
-2. `filter_chain_node` applies `ros2neuro_filters_flattop/FlattopFloat` and
+2. `filter_chain_node` applies [`ros2neuro_filters_flattop/FlattopFloat`](../../packages/filters/flattop.md) and
    publishes on `/filter_chain/filtered`.
 3. `topic_saver.py` writes the filtered stream to `test/output_data.csv`.
 4. `compare_flattop.m` builds the reference 32-point five-term flattop window and
@@ -428,7 +428,7 @@ configured with this plugin, produces the same output as a MATLAB reference filt
 
 1. `csv_publisher.py` streams `test/rawdata.csv` (32 EEG channels, sample-major) onto
    `/neurodata` as `NeuroFrame` messages, 32 samples/frame at 512 Hz.
-2. `filter_chain_node` applies `ros2neuro_filters_hamming/HammingFloat` and publishes
+2. `filter_chain_node` applies [`ros2neuro_filters_hamming/HammingFloat`](../../packages/filters/hamming.md) and publishes
    on `/filter_chain/filtered`.
 3. `topic_saver.py` writes the filtered stream to `test/output_data.csv`.
 4. `compare_hamming.m` builds the reference 32-point Hamming window
@@ -491,7 +491,7 @@ configured with this plugin, produces the same output as a MATLAB reference filt
 
 1. `csv_publisher.py` streams `test/rawdata.csv` (32 EEG channels, sample-major) onto
    `/neurodata` as `NeuroFrame` messages, 32 samples/frame at 512 Hz.
-2. `filter_chain_node` applies `ros2neuro_filters_hann/HannFloat` and publishes on
+2. `filter_chain_node` applies [`ros2neuro_filters_hann/HannFloat`](../../packages/filters/hann.md) and publishes on
    `/filter_chain/filtered`.
 3. `topic_saver.py` writes the filtered stream to `test/output_data.csv`.
 4. `compare_hann.m` builds the reference 32-point symmetric Hann window
@@ -555,7 +555,7 @@ configured with this plugin, produces the same output as a MATLAB reference filt
 1. `csv_publisher.py` streams `test/rawdata.csv` (9 EEG channels, sample-major, the
    first 9 channels of the butterworth test data) onto `/neurodata` as `NeuroFrame`
    messages, 32 samples/frame at 512 Hz.
-2. `filter_chain_node` applies `ros2neuro_filters_laplacian/LaplacianFloat` configured
+2. `filter_chain_node` applies [`ros2neuro_filters_laplacian/LaplacianFloat`](../../packages/filters/laplacian.md) configured
    with a 3x3 grid layout (`"1 2 3; 4 5 6; 7 8 9"`, `nchannels: 9`) and publishes on
    `/filter_chain/filtered`.
 3. `topic_saver.py` writes the filtered stream to `test/output_data.csv`.

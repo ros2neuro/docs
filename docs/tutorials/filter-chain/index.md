@@ -85,7 +85,7 @@ Put the pieces together in one file:
 
 ## 3. Start it, from the command line
 
-The acquisition is running ([tutorial 3](../acquisition-recording/index.md), or `ros2 launch tutorial_signal_chain acquisition_viewer.launch.py`). Start the chain in another terminal:
+The acquisition is running ([Acquire, view and record the EEG](../acquisition-recording/index.md), or `ros2 launch tutorial_signal_chain acquisition_viewer.launch.py`). Start the chain in another terminal:
 
 ```bash
 ros2 run ros2neuro_filters filter_chain_node --ros-args \

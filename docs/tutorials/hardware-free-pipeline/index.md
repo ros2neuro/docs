@@ -57,7 +57,7 @@ ros2 launch ros2neuro_devel_test feedback_bars2.launch.py
 ```
 
 The launcher has **no command-line arguments**. The choices are two constants at the top of the file, which you edit (it lives in the
-`feedback/bars2/` folder of the package `ros2neuro_devel_test`, in your workspace `src/`):
+`feedback/bars2/` folder of the package [`ros2neuro_devel_test`](../../reproducibility/packages/index.md), in your workspace `src/`):
 
 | Constant | Values | Meaning |
 |---|---|---|
@@ -162,7 +162,7 @@ a recorder would write in the GDF file next to the signal (these launchers do no
 
 ## 4. Where the parameters are
 
-Every test folder of `ros2neuro_devel_test` has its own `config/` with all the YAML it needs; for this pipeline it is `feedback/bars2/config/`:
+Every test folder of [`ros2neuro_devel_test`](../../reproducibility/packages/index.md) has its own `config/` with all the YAML it needs; for this pipeline it is `feedback/bars2/config/`:
 
 | File | Configures |
 |---|---|

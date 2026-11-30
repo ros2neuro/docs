@@ -5,7 +5,7 @@
 
 How the integrator is checked: whole pipelines that end in each integrator: raw, Laplacian, band-pass, Welch, QDA, integrator. They also check the reset at every CFeedback and the outcome of every trial.
 
-| Test (`ros2neuro_devel_test`) | What it checks | Check | MATLAB functions | Python functions |
+| Test ([`ros2neuro_devel_test`](index.md)) | What it checks | Check | MATLAB functions | Python functions |
 |---|---|---|---|---|
 | `integrator/exponential/` | exponential integrator | `check_integrator_exponential` | [`r2n_integrator_exponential`](../matlab.md#r2n_integrator_exponential), [`r2n_threshold_winner`](../matlab.md#r2n_threshold_winner) | [`r2n_integrator_exponential`](../python.md#r2n_integrator_exponential), [`r2n_threshold_winner`](../python.md#r2n_threshold_winner) |
 | `integrator/buffer/` | buffer integrator, hard and soft | `check_integrator_buffer` | [`r2n_integrator_buffer`](../matlab.md#r2n_integrator_buffer), [`r2n_threshold_winner`](../matlab.md#r2n_threshold_winner) | [`r2n_integrator_buffer`](../python.md#r2n_integrator_buffer), [`r2n_threshold_winner`](../python.md#r2n_threshold_winner) |

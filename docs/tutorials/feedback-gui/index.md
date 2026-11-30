@@ -1,7 +1,7 @@
 # A feedback window that follows the band power
 
 The feedback is what closes the loop: the subject **sees** the result of their brain activity and learns to change it. The feedback of ROS2neuro
-([`ros2neuro_feedback`](../../packages/feedback/index.md)) draws bars and a wheel with `neurodraw`. Before using it, it helps to see how little a feedback needs. In this
+([`ros2neuro_feedback`](../../packages/feedback/index.md)) draws bars and a wheel with [`neurodraw`](../../packages/feedback/neurodraw.md). Before using it, it helps to see how little a feedback needs. In this
 tutorial you write the smallest one: a window with **one bar that follows the band power of a channel**.
 
 **Goal.** A window with a bar that grows when the alpha power of the channel you choose goes up, driven by the node of the [band power tutorial](../band-power/index.md).
@@ -148,7 +148,7 @@ The feedback of ROS2neuro does the same three things, with more care:
 |---|---|
 | a number on `/bandpower` | the **flow** of `control`: normalized values and thresholds ([control](../../packages/control/index.md)) |
 | `minimum` / `maximum` | the **thresholds** of every class, which end the trial when reached |
-| tkinter rectangle | the plugins `Bar` and `Wheel`, drawn with `neurodraw` ([feedback](../../packages/feedback/index.md)) |
+| tkinter rectangle | the plugins `Bar` and `Wheel`, drawn with [`neurodraw`](../../packages/feedback/neurodraw.md) ([feedback](../../packages/feedback/index.md)) |
 | nothing else | the phases of the trial (fixation, cue, outcome), heard on `/neuroevent` |
 
 The [pipeline without hardware](../hardware-free-pipeline/index.md) shows it complete.

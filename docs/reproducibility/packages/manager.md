@@ -5,7 +5,7 @@
 
 How the manager is checked: the manager runs the trials of every test, so its events (order, durations, outcomes) are checked by all of them, and in particular by the acquisition test.
 
-| Test (`ros2neuro_devel_test`) | What it checks | Check | MATLAB functions | Python functions |
+| Test ([`ros2neuro_devel_test`](index.md)) | What it checks | Check | MATLAB functions | Python functions |
 |---|---|---|---|---|
 | `acquisition/` | the 6 trials of a calibration | `check_acquisition` | none | none |
 

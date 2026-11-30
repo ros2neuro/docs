@@ -113,9 +113,9 @@ A deep network cannot be redone with the MATLAB functions, so `pipeline/dl/` is 
 |---|---|---|
 | band-pass | `filter_chain_node` with two Butterworth filters | [`r2n_butterworth`](python.md#r2n_butterworth) (`scipy.signal.butter` + `lfilter`, causal, state kept, double precision) |
 | window | `Buffer` plugin | the last 512 samples of the filtered signal |
-| network | `decoder_braindecode` (embedded Python) | [`r2n_braindecode_load`](python.md#r2n_braindecode_load) and [`r2n_braindecode_predict`](python.md#r2n_braindecode_predict) (the model of the manifest, `eval()` on CPU, on every window) |
-| integrator | `integrator_exponential` | [`r2n_integrator_exponential`](python.md#r2n_integrator_exponential) (`state = alpha * state + (1 - alpha) * p`, reset to 1/K at every CFeedback) |
-| control | `control_feedback` | the integrated values divided by their sum |
+| network | [`decoder_braindecode`](../packages/decoder/braindecode.md) (embedded Python) | [`r2n_braindecode_load`](python.md#r2n_braindecode_load) and [`r2n_braindecode_predict`](python.md#r2n_braindecode_predict) (the model of the manifest, `eval()` on CPU, on every window) |
+| integrator | [`integrator_exponential`](../packages/integrator/exponential.md) | [`r2n_integrator_exponential`](python.md#r2n_integrator_exponential) (`state = alpha * state + (1 - alpha) * p`, reset to 1/K at every CFeedback) |
+| control | [`control_feedback`](../packages/control/feedback.md) | the integrated values divided by their sum |
 
 ```bash
 # in the container: the session (about 3.5 minutes, with the feedback window), then the check

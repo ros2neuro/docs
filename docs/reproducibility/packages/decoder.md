@@ -5,7 +5,7 @@
 
 How the decoder is checked: every decoder reads the PSD (or the feature) that ROS 2 published and its probabilities are compared with the function that opens the same model and predicts. The deep-learning model is replayed in Python, with PyTorch.
 
-| Test (`ros2neuro_devel_test`) | What it checks | Check | MATLAB functions | Python functions |
+| Test ([`ros2neuro_devel_test`](index.md)) | What it checks | Check | MATLAB functions | Python functions |
 |---|---|---|---|---|
 | `decoder/qda/` | QDA | `check_decoder_qda` | [`r2n_qda_read`](../matlab.md#r2n_qda_read), [`r2n_qda_predict`](../matlab.md#r2n_qda_predict), [`r2n_softmax`](../matlab.md#r2n_softmax) | [`r2n_qda_read`](../python.md#r2n_qda_read), [`r2n_qda_predict`](../python.md#r2n_qda_predict), [`r2n_softmax`](../python.md#r2n_softmax) |
 | `decoder/lda/` | LDA | `check_decoder_lda` | [`r2n_linear_read`](../matlab.md#r2n_linear_read), [`r2n_linear_predict`](../matlab.md#r2n_linear_predict), [`r2n_softmax`](../matlab.md#r2n_softmax) | [`r2n_linear_read`](../python.md#r2n_linear_read), [`r2n_linear_predict`](../python.md#r2n_linear_predict), [`r2n_softmax`](../python.md#r2n_softmax) |

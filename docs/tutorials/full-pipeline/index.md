@@ -125,7 +125,7 @@ ros2 topic echo /processing/psd --field axes --once
 ### Stage 4: the decoder
 
 The decoder loads a **model**: a folder with a `manifest.yaml` (what the model expects as input, which classes it outputs) and the trained weights. We
-use the Gaussian classifier (both hands against both feet) that comes with `ros2neuro_devel_test`. The node has only one parameter, the manifest:
+use the Gaussian classifier (both hands against both feet) that comes with [`ros2neuro_devel_test`](../../reproducibility/packages/index.md). The node has only one parameter, the manifest:
 
 ```python
 --8<-- "signal-chain/tutorial_signal_chain/launch/pipeline.launch.py:decoder"

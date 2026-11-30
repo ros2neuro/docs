@@ -79,20 +79,31 @@ nav:
       - installation/apt.md
       - installation/container.md
       - installation/source.md
+  - Introduction to ROS 2:
+      - introduction/index.md
+      - "Nodes, topics, services, parameters and launch files": tutorials/ros2-basics/index.md
+      - "Your first publisher and subscriber": tutorials/publisher-subscriber/index.md
   - Concepts:
       - concepts/index.md
-      - concepts/architecture.md
-      - concepts/plugins.md
-      - concepts/messages.md
-      - concepts/topics.md
-      - concepts/protocols.md
-      - concepts/shared-parameters.md
+      - ROS 2 concepts:
+          - concepts/ros2/index.md
+          - Plugins (pluginlib): concepts/ros2/plugins.md
+          - Parameters and parameter files: concepts/ros2/parameters.md
+          - QoS, discovery and domains: concepts/ros2/qos.md
+          - Launch files: concepts/ros2/launch.md
+      - ROS2neuro concepts:
+          - concepts/ros2neuro/index.md
+          - concepts/architecture.md
+          - Plugin families: concepts/plugins.md
+          - concepts/messages.md
+          - concepts/topics.md
+          - concepts/protocols.md
+          - concepts/shared-parameters.md
   - Packages:
       - packages/index.md
       - packages/msgs-data.md
       - Acquisition:
           - packages/acquisition/index.md
-          - Base class: packages/acquisition/base.md
           - packages/acquisition/dummy.md
           - packages/acquisition/lsl.md
           - packages/acquisition/eegdev.md
@@ -101,7 +112,6 @@ nav:
           - packages/acquisition/xdf.md
       - Filters:
           - packages/filters/index.md
-          - Base class: packages/filters/base.md
           - packages/filters/dc.md
           - packages/filters/butterworth.md
           - packages/filters/car.md
@@ -112,13 +122,11 @@ nav:
           - packages/filters/flattop.md
       - Processing:
           - packages/processing/index.md
-          - Base class: packages/processing/base.md
           - packages/processing/spectral.md
           - packages/processing/buffer.md
           - packages/processing/fbcsp.md
       - Decoder:
           - packages/decoder/index.md
-          - Base class: packages/decoder/base.md
           - Plugins:
               - packages/decoder/lda.md
               - packages/decoder/qda.md
@@ -129,51 +137,47 @@ nav:
           - Converters: packages/decoder/converters.md
       - Integrator:
           - packages/integrator/index.md
-          - Base class: packages/integrator/base.md
           - packages/integrator/exponential.md
           - packages/integrator/buffer.md
       - Recorder:
           - packages/recorder/index.md
-          - Base class: packages/recorder/base.md
           - packages/recorder/xdf.md
       - Control:
           - packages/control/index.md
-          - Base class: packages/control/base.md
           - packages/control/feedback.md
       - Manager:
           - packages/manager/index.md
-          - Base class: packages/manager/base.md
           - packages/manager/synchronous.md
           - packages/manager/asynchronous.md
       - Feedback:
           - packages/feedback/index.md
-          - Base class: packages/feedback/base.md
           - packages/feedback/neurodraw.md
           - packages/feedback/wheel.md
           - packages/feedback/bar.md
       - packages/visualizer.md
-  - Tutorials:
+  - ROS2neuro tutorials:
       - tutorials/index.md
       - Start here:
-          - "1. ROS 2 essentials: nodes, topics and launch files": tutorials/ros2-basics/index.md
-          - "2. Your first publisher and subscriber": tutorials/publisher-subscriber/index.md
-          - "3. Acquire, view and record the EEG": tutorials/acquisition-recording/index.md
-          - "4. View the signals in the visualizer": tutorials/visualizer/index.md
-          - "5. Build a filter chain": tutorials/filter-chain/index.md
-          - "6. Run several filter chains in parallel": tutorials/multiple-chains/index.md
-          - "7. Build the whole pipeline step by step": tutorials/full-pipeline/index.md
-          - "8. Run the complete pipeline without hardware": tutorials/hardware-free-pipeline/index.md
+          - tutorials/start-here/index.md
+          - "1. Acquire, view and record the EEG": tutorials/acquisition-recording/index.md
+          - "2. View the signals in the visualizer": tutorials/visualizer/index.md
+          - "3. Build a filter chain": tutorials/filter-chain/index.md
+          - "4. Run several filter chains in parallel": tutorials/multiple-chains/index.md
+          - "5. Build the whole pipeline step by step": tutorials/full-pipeline/index.md
+          - "6. Run the complete pipeline without hardware": tutorials/hardware-free-pipeline/index.md
       - Your first BCI programs:
-          - "9. Compute the band power of a channel": tutorials/band-power/index.md
-          - "10. A feedback window that follows the band power": tutorials/feedback-gui/index.md
-          - "11. Detect eye blinks (EOG)": tutorials/eog-check/index.md
-          - "12. A complete pipeline with a deep-learning model": tutorials/dl-pipeline/index.md
+          - tutorials/first-programs/index.md
+          - "7. Compute the band power of a channel": tutorials/band-power/index.md
+          - "8. A feedback window that follows the band power": tutorials/feedback-gui/index.md
+          - "9. Raise an event when a channel power crosses a threshold": tutorials/power-threshold-event/index.md
+          - "10. Detect eye blinks (EOG)": tutorials/eog-check/index.md
+          - "11. A complete pipeline with a deep-learning model": tutorials/dl-pipeline/index.md
       - Extending the stack:
-          - "13. Write a filter plugin": tutorials/filter-plugin/index.md
-          - "14. Write an integrator plugin": tutorials/integrator-plugin/index.md
-          - "15. Raise an event when a channel power crosses a threshold": tutorials/power-threshold-event/index.md
-          - "16. Feedback in virtual reality (WebXR and Unity)": tutorials/vr-feedback/index.md
-          - "17. Control a robot in sync with the feedback": tutorials/robot-control/index.md
+          - tutorials/extending/index.md
+          - "12. Write a filter plugin": tutorials/filter-plugin/index.md
+          - "13. Write an integrator plugin": tutorials/integrator-plugin/index.md
+          - "14. Control a robot in sync with the feedback": tutorials/robot-control/index.md
+          - "15. Feedback in virtual reality (WebXR and Unity)": tutorials/vr-feedback/index.md
   - BCI decoders training:
       - training/index.md
       - MI:

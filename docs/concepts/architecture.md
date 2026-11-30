@@ -21,7 +21,7 @@ Click the figure to open it at full size. It follows the data around the subject
 Two things the figure leaves out, because they are not messages: the **reset** that control asks the integrator for is a ROS service call (the only
 ones besides start, stop and quit of the acquisition; there are no ROS actions), and **parameters**: every node reads its own, and what several nodes
 share (`classes`, `rest_mode`, the ids of the events, the initial `thresholds`) is one global `/**` section of the parameter file that each of them
-loads. See [Shared parameters](shared-parameters.md). The plugins of every box are in [Plugins](plugins.md).
+loads. See [Shared parameters](shared-parameters.md). The plugins of every box are in [Plugin families](plugins.md).
 
 - The [control](../packages/control/index.md) layer has one parent class, `Control`, whose input is always a `NeuroPrediction`;
   [`ros2neuro_control_feedback`](../packages/control/feedback.md) is the plugin of the stack ([`ros2neuro::control::Feedback`](../packages/control/feedback.md)).
@@ -76,7 +76,7 @@ file or observed with `ros2 topic echo`.
 
 **2. Behaviour comes from plugins.**
 A generic node (for example the acquisition node) knows how to talk ROS but not how to talk to a specific
-amplifier. The amplifier driver is a plugin selected by a parameter. See [Plugins](plugins.md).
+amplifier. The amplifier driver is a plugin selected by a parameter. See [Plugin families](plugins.md).
 
 **3. The protocol is separate from the signal chain.**
 The signal chain ends at the integrator, which knows nothing about trials or cues. The **manager** runs the
@@ -105,4 +105,4 @@ file to the wheel or the bars, on a laptop. The first tutorial,
 
 ---
 
-**Next:** [Plugins](plugins.md) · [back to the Concepts menu](index.md)
+**Next:** [Plugin families](plugins.md) · [back to ROS2neuro concepts](ros2neuro/index.md)

@@ -5,7 +5,7 @@
 
 How the acquisition is checked: the **XDF** plugin is the reference of every other test: it publishes the GDF exactly, sample by sample, and the manager's trials are checked on the events. Nothing is computed, so there is no function to replay: the check compares the published samples with the ones of the file.
 
-| Test (`ros2neuro_devel_test`) | What it checks | Check | MATLAB functions | Python functions |
+| Test ([`ros2neuro_devel_test`](index.md)) | What it checks | Check | MATLAB functions | Python functions |
 |---|---|---|---|---|
 | `acquisition/` | the XDF plugin publishes the GDF exactly; the 6 trials of the manager (calibration) | `check_acquisition` | none | none |
 

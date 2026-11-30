@@ -158,7 +158,7 @@ The parameters and the launch file:
 ```
 
 The robot must be driven by the **values of the integrator**, so the pipeline runs in the `control` protocol (free control, no trials). The launcher has no command-line arguments: the protocol is
-the constant `PROTOCOL` at the top of `feedback/wheel/feedback_wheel.launch.py` in `ros2neuro_devel_test`. Change it to `protocol_control.yaml`, then build and start the two sides:
+the constant `PROTOCOL` at the top of `feedback/wheel/feedback_wheel.launch.py` in [`ros2neuro_devel_test`](../../reproducibility/packages/index.md). Change it to `protocol_control.yaml`, then build and start the two sides:
 
 ```bash
 colcon build --packages-select ros2neuro_devel_test tutorial_robot_control && source install/setup.bash

@@ -1,25 +1,49 @@
 # Parameters of the tutorial nodes.
 #   ros2 launch tutorial_eog_check eog_demo.launch.xml
 
+# --8<-- [start:simulator]
+# The simulator (only for the demo, replace it with your acquisition)
+fake_eog:
+  ros__parameters:
+    output_topic: /eog/raw           # NeuroFrame, the raw signal
+    samplerate: 512.0
+    framerate: 16.0
+    period_s: 4.0                    # one blink every 4 seconds
+    amplitude_uv: 150.0              # amplitude of the blink on Fp1 and Fp2
+    second_blink_gap_s: 0.6          # a second blink 0.6 s after each one: the detector must ignore it (0 = none)
+# --8<-- [end:simulator]
+
+# --8<-- [start:chain]
+# The filter chain in front of the detector: a band-pass of 1-10 Hz, with the same node of the filters tutorials.
+# The section is the NAME of the node (name="eog_chain" in the launch file).
+eog_chain:
+  ros__parameters:
+    configname: eog_band
+    eog_band.filters: [hp, lp]
+
+    eog_band.hp.class: ros2neuro_filters_butterworth/ButterworthFloat
+    eog_band.hp.type: highpass
+    eog_band.hp.order: 4
+    eog_band.hp.cutoff: 1.0
+    eog_band.hp.samplerate: 512.0
+
+    eog_band.lp.class: ros2neuro_filters_butterworth/ButterworthFloat
+    eog_band.lp.type: lowpass
+    eog_band.lp.order: 4
+    eog_band.lp.cutoff: 10.0
+    eog_band.lp.samplerate: 512.0
+# --8<-- [end:chain]
+
+# --8<-- [start:node]
 # The blink detector
 eog_blink:
   ros__parameters:
-    input_topic: /neurodata          # NeuroFrame to analyse (remap it to your acquisition output)
+    input_topic: /eog/filtered       # NeuroFrame of the chain above
     output_topic: /neuroevent        # where Blink (1024) and Blink+Off (1024 + 32768) are published
 
     sensor: "EEG"                    # name of the NeuroSensor block
     channels: ["Fp1", "Fp2"]         # frontal channels: their mean is the signal to analyse
 
-    threshold: 80.0                  # deflection (unit of the signal, uV) that starts a blink
-    hysteresis: 0.5                  # the blink ends when the deflection stays under threshold * hysteresis...
-    release_s: 0.15                  # ...for this long (seconds)
-    baseline_tau_s: 2.0              # time constant of the slow baseline that follows the signal (seconds)
-
-# The simulator (only for the demo, replace it with your acquisition)
-fake_eog:
-  ros__parameters:
-    output_topic: /neurodata
-    samplerate: 512.0
-    framerate: 16.0
-    period_s: 4.0                    # one blink every 4 seconds
-    amplitude_uv: 150.0              # amplitude of the blink on Fp1 and Fp2
+    threshold: 80.0                  # |signal| (unit of the signal, uV) that starts a blink
+    blink_duration_s: 1.5            # a blink lasts this long: its End comes this much after its Start, and no other blink is announced meanwhile
+# --8<-- [end:node]

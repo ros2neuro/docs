@@ -5,7 +5,7 @@
 
 How the feedback is checked: the feedback windows are **to be looked at**: the complete pipelines of `feedback/` open the wheel and the bars; the flow they draw is checked in the [pipeline tests](../pipeline.md).
 
-| Test (`ros2neuro_devel_test`) | What it checks | Check | MATLAB functions | Python functions |
+| Test ([`ros2neuro_devel_test`](index.md)) | What it checks | Check | MATLAB functions | Python functions |
 |---|---|---|---|---|
 | `feedback/wheel/` `bars2/` `bars4/` | the windows (nothing is saved or checked) | none | none | none |
 

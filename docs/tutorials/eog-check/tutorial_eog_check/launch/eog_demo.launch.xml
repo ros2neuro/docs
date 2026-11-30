@@ -1,5 +1,7 @@
 <launch>
-    <!-- Demo without hardware: a blink simulator and the blink detector.
+    <!-- Demo without hardware: a blink simulator, the filter chain (1-10 Hz) and the blink detector.
+
+         simulator  =>  /eog/raw  =>  eog_chain  =>  /eog/filtered  =>  eog_blink  =>  Blink and Blink+Off on /neuroevent
 
          ros2 launch tutorial_eog_check eog_demo.launch.xml
 
@@ -9,6 +11,13 @@
 
     <node pkg="tutorial_eog_check" exec="fake_eog_node" name="fake_eog" output="screen">
         <param from="$(var config)"/>
+    </node>
+
+    <!-- the chain node of the stack: it reads /neurodata and publishes ~/filtered; here they are remapped -->
+    <node pkg="ros2neuro_filters" exec="filter_chain_node" name="eog_chain" output="screen">
+        <param from="$(var config)"/>
+        <remap from="/neurodata" to="/eog/raw"/>
+        <remap from="~/filtered" to="/eog/filtered"/>
     </node>
 
     <node pkg="tutorial_eog_check" exec="eog_blink_node" name="eog_blink" output="screen">

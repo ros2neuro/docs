@@ -318,7 +318,7 @@ Click a name to jump to its dropdown; it opens by itself. Every dropdown starts 
     **Reproduces:** [decoder_sklearn](../packages/decoder/sklearn.md)
     **Takes → gives:** model folder (`manifest.yaml` + `model.skops`) → model
 
-    Opens a model of `ros2neuro_decoder_sklearn` the way the plugin does, without ROS: reads the manifest, loads the skops file (trusting the types it contains: the model is the one you chose), finds the classes in the order of the output fields, and turns `features.selection` (channels and frequencies, or bands and components) into index pairs. Any scikit-learn estimator with `predict_proba` works: LDA, logistic regression, random forest, ...
+    Opens a model of [`ros2neuro_decoder_sklearn`](../packages/decoder/sklearn.md) the way the plugin does, without ROS: reads the manifest, loads the skops file (trusting the types it contains: the model is the one you chose), finds the classes in the order of the output fields, and turns `features.selection` (channels and frequencies, or bands and components) into index pairs. Any scikit-learn estimator with `predict_proba` works: LDA, logistic regression, random forest, ...
 
     ```python
     --8<-- "files/python/r2n/r2n_sklearn_load.py"
@@ -396,7 +396,7 @@ Click a name to jump to its dropdown; it opens by itself. Every dropdown starts 
     **Reproduces:** [control_feedback](../packages/control/feedback.md)
     **Takes → gives:** thresholds, values → index of the winning class (0-based, -1 = none)
 
-    The test `control_feedback` uses to decide a trial: a class is over its own threshold when `value + 1e-6 >= threshold` (in float32). When several are over, the highest wins. It is used to recompute Hit / Miss / Timeout from the integrated values.
+    The test [`control_feedback`](../packages/control/feedback.md) uses to decide a trial: a class is over its own threshold when `value + 1e-6 >= threshold` (in float32). When several are over, the highest wins. It is used to recompute Hit / Miss / Timeout from the integrated values.
 
     ```python
     --8<-- "files/python/r2n/r2n_threshold_winner.py"

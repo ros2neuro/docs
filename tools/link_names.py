@@ -53,7 +53,7 @@ family("feedback", "feedback", ["wheel", "bar"])
 family("processing", "processing", ["spectral", "buffer", "fbcsp"])
 package("neurodraw", f"{P}/feedback/neurodraw.md")
 package("ros2neuro_visualizer", f"{P}/visualizer.md")
-package("ros2neuro_devel_test", f"{P}/devel-test.md")
+package("ros2neuro_devel_test", "reproducibility/packages/index.md")
 package("ros2neuro_msgs", f"{P}/msgs-data.md", "ros2neuro_msgs")
 package("ros2neuro_data", f"{P}/msgs-data.md", "ros2neuro_data")
 

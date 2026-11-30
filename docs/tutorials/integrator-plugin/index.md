@@ -213,7 +213,7 @@ The same plugin works in the pipeline of the [hardware-free tutorial](../hardwar
 ```
 
 and keep `input_topic`, `output_topic`, `event_topic` and `integrator.reset_event` as they are, because [control](../../packages/control/index.md) reads that output and the trials
-rely on the reset at every CFeedback. Rebuild `ros2neuro_devel_test` and launch again.
+rely on the reset at every CFeedback. Rebuild [`ros2neuro_devel_test`](../../reproducibility/packages/index.md) and launch again.
 
 ## Troubleshooting
 

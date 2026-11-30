@@ -13,7 +13,7 @@ them, one node at a time, and check each step.
 - how to record a session in a GDF file, and why the recorder needs the names of the topics;
 - how a launch file starts several nodes together.
 
-**You need** ROS2neuro [installed](../../installation/index.md) with `ros2neuro_devel_test` (it has the recorded EEG), the
+**You need** ROS2neuro [installed](../../installation/index.md) with [`ros2neuro_devel_test`](../../reproducibility/packages/index.md) (it has the recorded EEG), the
 package `tutorial_signal_chain` of this tutorial (build it as in the [pub/sub tutorial](../publisher-subscriber/index.md#6-build-and-run): `colcon build --paths docs/docs/tutorials/signal-chain/tutorial_signal_chain`)
 and a display for the visualizer. No amplifier. About 20 minutes.
 
@@ -36,7 +36,7 @@ One node publishes, two listen. This is the rule of ROS2neuro: adding a listener
 
 ## 2. The acquisition node
 
-The node is `acquisition` of the package `ros2neuro_acquisition`. It is **generic**: the device (an amplifier, a file, a simulator)
+The node is `acquisition` of the package [`ros2neuro_acquisition`](../../packages/acquisition/index.md). It is **generic**: the device (an amplifier, a file, a simulator)
 is a *plugin* chosen by a parameter. We use the plugin that replays a GDF file:
 
 ```yaml title="config/acquisition_gdf.yaml"

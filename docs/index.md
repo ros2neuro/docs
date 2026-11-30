@@ -25,7 +25,7 @@ Click the figure to enlarge it; it is explained in [Architecture](concepts/archi
 
 Every colour is a **family**: a package that defines a base class, and under it the plugins available (the amplifier, the filters, the decoder, the
 integrator, the recorder, the control, the protocol, the drawing). You pick one with a parameter and nothing else changes. The package of every family
-is written in its header; see [Plugins](concepts/plugins.md) for the classes and how to write your own.
+is written in its header; see [Plugin families](concepts/plugins.md) for the classes and [Plugins (pluginlib)](concepts/ros2/plugins.md) for how to write your own.
 
 !!! info "Which BCIs"
     ROS2neuro has been tested with motor imagery (MI). It should work for any BCI paradigm: the processing stage has no
@@ -44,17 +44,21 @@ is written in its header; see [Plugins](concepts/plugins.md) for the classes and
 
     Three ways to get ROS2neuro: the apt packages, a container (Docker, Podman, Distrobox) or a build from source.
 
+-   **[Introduction to ROS 2](introduction/index.md)**
+
+    The minimum ROS 2 you need: nodes, topics, services, parameters and launch files, with two hands-on pages. Skip it if you know ROS 2.
+
 -   **[Concepts](concepts/index.md)**
 
-    How ROS2neuro is organised: the architecture, the plugins, the messages, the topics, the protocol layer (control, manager, feedback) and the shared parameters.
+    Two menus: the ideas of **ROS 2** that ROS2neuro relies on (plugins, parameter files, QoS, launch files) and the concepts of **ROS2neuro** (architecture, plugin families, messages, topics, protocols, shared parameters).
 
 -   **[Packages](packages/index.md)**
 
-    One page per family of packages (what it does and its base class) and one per plugin: topics, parameters and how to use it.
+    One page per family of packages (what it does, its plugins, its node and base class) and one per plugin: topics, parameters and how to use it.
 
--   **[Tutorials](tutorials/index.md)**
+-   **[ROS2neuro tutorials](tutorials/index.md)**
 
-    Step-by-step guides, in order: from the ROS 2 you need to a complete pipeline, your first BCI programs, and how to extend the stack.
+    Step-by-step guides, from the easiest to the hardest, in three groups: run a complete pipeline, your first BCI programs, and how to extend the stack.
 
 -   **[BCI decoders training](training/index.md)**
 

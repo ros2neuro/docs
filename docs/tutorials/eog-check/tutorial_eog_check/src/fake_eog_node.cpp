@@ -3,7 +3,8 @@
 // It publishes NeuroFrame messages with five EEG channels (Fp1, Fp2, C3, Cz, C4): background
 // activity (a 10 Hz rhythm plus noise) and, every `period_s` seconds, an eye blink. A blink is a
 // Gaussian pulse that is large and has the same polarity on Fp1 and Fp2, and is ten times smaller
-// on the central channels, as in real recordings.
+// on the central channels, as in real recordings. With `second_blink_gap_s` > 0 every blink is followed
+// by a second one after that many seconds (a double blink), to see that the detector ignores it.
 #include <chrono>
 #include <cmath>
 #include <cstddef>
@@ -22,7 +23,8 @@ class FakeEogNode : public rclcpp::Node {
         this->framerate_ = this->declare_parameter<double>("framerate", 16.0);
         this->period_s_ = this->declare_parameter<double>("period_s", 4.0);
         this->amplitude_ = this->declare_parameter<double>("amplitude_uv", 150.0);
-        const auto topic = this->declare_parameter<std::string>("output_topic", "/neurodata");
+        this->gap_s_ = this->declare_parameter<double>("second_blink_gap_s", 0.0);
+        const auto topic = this->declare_parameter<std::string>("output_topic", "/eog/raw");
 
         this->samples_per_frame_ = static_cast<std::size_t>(std::round(this->samplerate_ / this->framerate_));
         this->start_ = this->now();
@@ -56,8 +58,12 @@ class FakeEogNode : public rclcpp::Node {
         for (std::size_t s = 0; s < this->samples_per_frame_; ++s) {
             const double t = static_cast<double>(this->sample_ + s) / this->samplerate_;
             const double phase = std::fmod(t, this->period_s_);
-            const double blink = this->amplitude_ *
-                                 std::exp(-0.5 * std::pow((phase - this->period_s_ / 2.0) / 0.07, 2.0));
+            double blink = this->amplitude_ *
+                           std::exp(-0.5 * std::pow((phase - this->period_s_ / 2.0) / 0.07, 2.0));
+            if (this->gap_s_ > 0.0) {
+                blink += this->amplitude_ *
+                         std::exp(-0.5 * std::pow((phase - this->period_s_ / 2.0 - this->gap_s_) / 0.07, 2.0));
+            }
             const double rhythm = 15.0 * std::sin(2.0 * M_PI * 10.0 * t);
 
             for (std::size_t c = 0; c < channels; ++c) {
@@ -76,6 +82,7 @@ class FakeEogNode : public rclcpp::Node {
     double framerate_ = 16.0;
     double period_s_ = 4.0;
     double amplitude_ = 150.0;
+    double gap_s_ = 0.0;
     std::size_t samples_per_frame_ = 32;
     std::size_t sample_ = 0;
     rclcpp::Time start_{0, 0, RCL_ROS_TIME};

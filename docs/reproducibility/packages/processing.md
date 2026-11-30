@@ -5,7 +5,7 @@
 
 How the processing is checked: every processing plugin is run on the raw frames (the samples of the GDF) and compared with the function that redoes it.
 
-| Test (`ros2neuro_devel_test`) | What it checks | Check | MATLAB functions | Python functions |
+| Test ([`ros2neuro_devel_test`](index.md)) | What it checks | Check | MATLAB functions | Python functions |
 |---|---|---|---|---|
 | `processing/welch/` | Welch | `check_processing_welch` | [`r2n_welch`](../matlab.md#r2n_welch), [`r2n_spectral_window`](../matlab.md#r2n_spectral_window) | [`r2n_welch`](../python.md#r2n_welch), [`r2n_spectral_window`](../python.md#r2n_spectral_window) |
 | `processing/fft/` | FFT | `check_processing_fft` | [`r2n_fft`](../matlab.md#r2n_fft), [`r2n_spectral_window`](../matlab.md#r2n_spectral_window) | [`r2n_fft`](../python.md#r2n_fft), [`r2n_spectral_window`](../python.md#r2n_spectral_window) |

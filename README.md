@@ -11,16 +11,20 @@ docs/
 ├── index.md             home
 ├── assets/              figures: fig_loop.png (the loop) and fig_plugins.png (the plugin families), the logo
 │                        (the old ros2neuro_*.png / .svg are no longer used by any page)
-├── concepts/            architecture, messages and data types, topics, plugins, protocols, shared parameters
-├── packages/            one page per package and per plugin
-├── tutorials/           one folder per tutorial: the page (index.md) and its ROS 2 package (tutorial_*/)
+├── introduction/        the introduction to ROS 2 (its two hands-on pages are in tutorials/ros2-basics and tutorials/publisher-subscriber)
+├── concepts/            ros2/ (ROS 2 concepts: plugins, parameters, QoS, launch) and ros2neuro/ (index of the ROS2neuro concepts);
+│                        architecture, messages, topics, plugin families, protocols and shared parameters are in this folder
+├── packages/            one folder per family: index.md (concept, plugins, node and base class) and one page per plugin
+├── tutorials/           one folder per tutorial: the page (index.md) and its ROS 2 package (tutorial_*/);
+│                        start-here/, first-programs/, extending/ hold only the page of each group
 └── reproducibility/     the MATLAB twins of the stages (files/ and the two zips are made by tools/sync_matlab.py)
 ```
 
-- **Concepts** explains how ROS2neuro is organised.
-- **Packages** documents every package of the workspace. A base package (for example
-  `acquisition`) explains the node and tells which plugin to select, and links to one page per plugin.
-- **Tutorials** are step-by-step guides. The code of each one is a real ROS 2 package in the same folder as its
+- **Introduction to ROS 2** is the minimum ROS 2 needed, with two hands-on pages that live in the tutorials folder.
+- **Concepts** has two menus: *ROS 2 concepts* (ideas of ROS 2 used by ROS2neuro) and *ROS2neuro concepts* (how the stack is organised).
+- **Packages** documents every package of the workspace. The page of a family (for example `acquisition`) explains the concept, lists the plugins with a link
+  to each and then describes the node and the base class; one more page per plugin. The same shape (a larger page for the concept, then ever more specific ones) is used by the other menus.
+- **ROS2neuro tutorials** are step-by-step guides, in three groups; the page of a group says what its tutorials are about and links them, easiest to hardest. The code of each one is a real ROS 2 package in the same folder as its
   page, and the page includes the code from the files, so text and code cannot drift apart.
 
 ## Build the site locally
@@ -67,8 +71,8 @@ colcon test  --packages-select tutorial_filter_plugin
 
 ## Writing documentation
 
-- Package pages follow the same order: what it is, node and topics, parameters, a minimal example, pitfalls and
-  the plugins available.
+- The page of a family follows this order: what it is, the plugins available, then the node and topics, parameters, a minimal example and pitfalls. A plugin page: what it is, parameters, example, pitfalls.
+- A menu that opens a submenu has an `index.md` as its first entry (`navigation.indexes`): it explains the menu in broad terms and links its pages in a table; the detail is in the pages below it.
 - Take names, topics and parameters from the code and the package READMEs of the workspace, and check them on a
   running system with `ros2 node info`, `ros2 topic list -t` and `ros2 param list`.
 - In a tutorial, build and test the code first, run it, and only then write the page around the real output.

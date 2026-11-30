@@ -16,7 +16,7 @@ exceeds the limit.
 - how to put the filter in a chain from a YAML file.
 
 **You need** the [filter chain tutorial](../filter-chain/index.md) and a built ROS2neuro workspace. About 20 minutes. Read
-[Plugins](../../concepts/plugins.md) first if the pluginlib mechanism is new to you.
+[Plugins (pluginlib)](../../concepts/ros2/plugins.md) first if the pluginlib mechanism is new to you.
 
 The complete package is in the repository, under `docs/tutorials/filter-plugin/tutorial_filter_plugin/`. The page includes its files, so the code below is the code that builds.
 

@@ -5,7 +5,7 @@
 
 How the control is checked: the decision of a trial (Hit, Miss, Timeout) is recomputed from the integrated values and compared with the outcome control wrote on the event bus, in the integrator tests.
 
-| Test (`ros2neuro_devel_test`) | What it checks | Check | MATLAB functions | Python functions |
+| Test ([`ros2neuro_devel_test`](index.md)) | What it checks | Check | MATLAB functions | Python functions |
 |---|---|---|---|---|
 | `integrator/` | Hit / Miss / Timeout of every trial | `check_integrator_exponential` | [`r2n_threshold_winner`](../matlab.md#r2n_threshold_winner) | [`r2n_threshold_winner`](../python.md#r2n_threshold_winner) |
 

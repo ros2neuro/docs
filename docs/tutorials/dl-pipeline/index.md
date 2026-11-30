@@ -10,7 +10,7 @@ It takes about 15 minutes and needs no code of your own, only a display for the 
 - how a deep-learning model is described by a folder with a `manifest.yaml`;
 - how to write the whole pipeline in one launch file and one yaml per concern.
 
-**You need** ROS2neuro [installed](../../installation/index.md) with the package `ros2neuro_devel_test` (it holds the GDF), the Python libraries of the deep-learning decoder (`torch` and `braindecode`: see [the optional libraries](../../installation/apt.md#python-libraries-for-the-scikit-learn-and-braindecode-decoders-optional); the Docker image has them) and a display.
+**You need** ROS2neuro [installed](../../installation/index.md) with the package [`ros2neuro_devel_test`](../../reproducibility/packages/index.md) (it holds the GDF), the Python libraries of the deep-learning decoder (`torch` and `braindecode`: see [the optional libraries](../../installation/apt.md#python-libraries-for-the-scikit-learn-and-braindecode-decoders-optional); the Docker image has them) and a display.
 
 ## 1. The plan
 
@@ -30,7 +30,7 @@ flowchart LR
 | `filters` | [Butterworth](../../packages/filters/butterworth.md) high-pass 4 Hz then low-pass 14 Hz | the band the network was trained on |
 | `buffer` | [`Buffer`](../../packages/processing/buffer.md) | **replaces the Welch**: it publishes the last 512 samples of every channel, not their spectrum |
 | `decoder` | [`Braindecode`](../../packages/decoder/braindecode.md) | **replaces the Gaussian**: a PyTorch model, run in Python inside the node |
-| `integrator`, `control`, `manager`, `feedback` | the same as in tutorial 8 | nothing: they only see probabilities |
+| `integrator`, `control`, `manager`, `feedback` | the same as in [the complete pipeline](../hardware-free-pipeline/index.md) | nothing: they only see probabilities |
 
 The model is a folder, `ros2neuro_decoder_braindecode/extra/eegnet_mi_bhbf/`: a `manifest.yaml` (which network, its configuration, the channels it reads by label, the output classes) and `params.pt` (the weights). It is a **test model** trained on a handful of trials, so its accuracy means nothing: it is there to show the pipeline.
 

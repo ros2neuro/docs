@@ -22,15 +22,13 @@ class EogBlinkNode : public rclcpp::Node {
     EogBlinkNode(void) : rclcpp::Node("eog_blink") {
 // --8<-- [start:parameters]
         // --- parameters ---------------------------------------------------------------------
-        const auto input_topic = this->declare_parameter<std::string>("input_topic", "/neurodata");
+        const auto input_topic = this->declare_parameter<std::string>("input_topic", "/eog/filtered");
         const auto output_topic = this->declare_parameter<std::string>("output_topic", "/neuroevent");
         this->sensor_ = this->declare_parameter<std::string>("sensor", "EEG");
         this->labels_ = this->declare_parameter<std::vector<std::string>>(
             "channels", std::vector<std::string>{"Fp1", "Fp2"});
         this->threshold_ = this->declare_parameter<double>("threshold", 80.0);
-        this->hysteresis_ = this->declare_parameter<double>("hysteresis", 0.5);
-        this->release_s_ = this->declare_parameter<double>("release_s", 0.15);
-        this->baseline_tau_s_ = this->declare_parameter<double>("baseline_tau_s", 2.0);
+        this->duration_s_ = this->declare_parameter<double>("blink_duration_s", 1.5);
 // --8<-- [end:parameters]
 
 // --8<-- [start:topics]
@@ -40,8 +38,8 @@ class EogBlinkNode : public rclcpp::Node {
             input_topic, 10,
             [this](const ros2neuro_msgs::msg::NeuroFrame::SharedPtr frame) { this->on_frame(*frame); });
 
-        RCLCPP_INFO(this->get_logger(), "Looking for blinks on '%s', threshold %.1f", input_topic.c_str(),
-                    this->threshold_);
+        RCLCPP_INFO(this->get_logger(), "Looking for blinks on '%s': threshold %.1f, a blink lasts %.2f s",
+                    input_topic.c_str(), this->threshold_, this->duration_s_);
     }
 // --8<-- [end:topics]
 
@@ -58,8 +56,7 @@ class EogBlinkNode : public rclcpp::Node {
             return;
         }
         if (!this->detector_) {      // needs the sampling rate, known from the first frame
-            this->detector_ = std::make_unique<BlinkDetector>(
-                frame.samplerate, this->threshold_, this->hysteresis_, this->release_s_, this->baseline_tau_s_);
+            this->detector_ = std::make_unique<BlinkDetector>(frame.samplerate, this->threshold_, this->duration_s_);
         }
 // --8<-- [end:find]
 
@@ -90,7 +87,7 @@ class EogBlinkNode : public rclcpp::Node {
             ros2neuro_msgs::msg::NeuroEvent message;
             message.header.stamp = stamp;
             message.event_id = event == BlinkDetector::Event::Start ? kBlinkEvent : kBlinkEvent + kOffFlag;
-            message.description = "blink";
+            message.description = event == BlinkDetector::Event::Start ? "blink" : "blink end";
             this->publisher_->publish(message);
 // --8<-- [end:publish]
 
@@ -123,9 +120,7 @@ class EogBlinkNode : public rclcpp::Node {
     std::string sensor_;
     std::vector<std::string> labels_;
     double threshold_ = 80.0;
-    double hysteresis_ = 0.5;
-    double release_s_ = 0.15;
-    double baseline_tau_s_ = 2.0;
+    double duration_s_ = 1.5;
 
     std::vector<std::size_t> indices_;
     std::unique_ptr<BlinkDetector> detector_;
