@@ -164,7 +164,15 @@ nav:
           - "3. Build a filter chain": tutorials/filter-chain/index.md
           - "4. Run several filter chains in parallel": tutorials/multiple-chains/index.md
           - "5. Build the whole pipeline step by step": tutorials/full-pipeline/index.md
-          - "6. Run the complete pipeline without hardware": tutorials/hardware-free-pipeline/index.md
+      - Your first full pipeline:
+          - tutorials/first-pipeline/index.md
+          - With hardware:
+              - tutorials/first-pipeline/hardware/index.md
+              - Calibration: tutorials/first-pipeline/hardware/calibration.md
+              - Evaluation: tutorials/first-pipeline/hardware/evaluation.md
+              - Control: tutorials/first-pipeline/hardware/control.md
+          - Without hardware:
+              - "6. Run the complete pipeline without hardware": tutorials/hardware-free-pipeline/index.md
       - Your first BCI programs:
           - tutorials/first-programs/index.md
           - "7. Compute the band power of a channel": tutorials/band-power/index.md
@@ -200,6 +208,10 @@ nav:
           - reproducibility/packages/feedback.md
           - reproducibility/packages/visualizer.md
       - Pipeline: reproducibility/pipeline.md
+      - Simulate a recorded run:
+          - reproducibility/simulation/index.md
+          - Simulation in MATLAB: reproducibility/simulation/matlab.md
+          - Simulation in Python: reproducibility/simulation/python.md
       - MATLAB: reproducibility/matlab.md
       - Python: reproducibility/python.md
       - Download and use: reproducibility/download.md

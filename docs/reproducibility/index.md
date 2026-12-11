@@ -28,6 +28,7 @@ The replication is written in **two languages**, with the same function names, s
 |---|---|
 | [Packages](packages/index.md) | the tests of every package and plugin, one page per package (acquisition, filters, processing, decoder, integrator, control, manager, feedback, visualizer), how a test is built and run, how close each stage is to its replica |
 | [Pipeline](pipeline.md) | the **complete** pipelines (QDA, LDA, FBCSP + LDA, deep learning) with the feedback window, the figure of the flow and how to replay it step by step in MATLAB and in Python |
+| [Simulate a recorded run](simulation/index.md) | how to redo a recorded evaluation offline from its GDF, up to the outcome of every trial, [in MATLAB](simulation/matlab.md) or [in Python](simulation/python.md) |
 | [MATLAB](matlab.md) | the table of the `r2n_*.m` functions: click a name and its dropdown opens, with the explanation of what it does, how it matches the plugin and its code |
 | [Python](python.md) | the same table for `r2n_*.py`, with the loaders of the `.r2nd`, scikit-learn and braindecode models |
 | [Download](download.md) | the two zips and how to run the functions on your own data |

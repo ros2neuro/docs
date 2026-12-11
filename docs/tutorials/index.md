@@ -7,11 +7,12 @@ New to ROS 2? The two pages of the [Introduction to ROS 2](../introduction/index
 
 ## What is in this menu
 
-The tutorials are in three groups, to be followed **in order**. Each group has a page that says in a few lines what its tutorials are about, with a table that links them; the tutorials are then listed in the menu.
+The tutorials are in four groups, to be followed **in order**. Each group has a page that says in a few lines what its tutorials are about, with a table that links them; the tutorials are then listed in the menu.
 
 | Group | Goal | Tutorials |
 |---|---|---|
-| [Start here](start-here/index.md) | **run a whole pipeline from zero**: start the pieces one by one, chain them and run the complete pipeline, with no code of your own | [1](acquisition-recording/index.md) [2](visualizer/index.md) [3](filter-chain/index.md) [4](multiple-chains/index.md) [5](full-pipeline/index.md) [6](hardware-free-pipeline/index.md) |
+| [Start here](start-here/index.md) | **run a whole pipeline from zero**: start the pieces one by one and chain them, with no code of your own | [1](acquisition-recording/index.md) [2](visualizer/index.md) [3](filter-chain/index.md) [4](multiple-chains/index.md) [5](full-pipeline/index.md) |
+| [Your first full pipeline](first-pipeline/index.md) | **a complete BCI**: calibration, evaluation and control, with an amplifier or from a file | [with hardware](first-pipeline/hardware/index.md), [6: without hardware](hardware-free-pipeline/index.md) |
 | [Your first BCI programs](first-programs/index.md) | write small programs of your own on top of the stack: a band power, a feedback window, an event from a power threshold, a blink detector, and a second complete pipeline with a deep-learning model | [7](band-power/index.md) [8](feedback-gui/index.md) [9](power-threshold-event/index.md) [10](eog-check/index.md) [11](dl-pipeline/index.md) |
 | [Extending the stack](extending/index.md) | write C++ for the stack: filter and integrator plugins, a control for a robot, feedback in virtual reality | [12](filter-plugin/index.md) [13](integrator-plugin/index.md) [14](robot-control/index.md) [15](vr-feedback/index.md) |
 
@@ -46,8 +47,8 @@ These tutorials follow the [ROS-Neuro tutorials](https://sites.google.com/view/r
 - The [Concepts](../concepts/index.md), in particular [Architecture](../concepts/architecture.md), [Messages](../concepts/messages.md) and
   [Plugin families](../concepts/plugins.md).
 
-No tutorial needs hardware: they all run on the synthetic acquisition, on a replayed GDF file or on the small
-simulator that comes with the tutorial.
+Only the [With hardware](first-pipeline/hardware/index.md) pages of *Your first full pipeline* need an amplifier, and their launch files also run without one (`amplifier:=gdf`). All the other
+tutorials run on the synthetic acquisition, on a replayed GDF file or on the small simulator that comes with the tutorial.
 
 ## Building a tutorial package
 

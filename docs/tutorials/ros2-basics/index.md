@@ -12,11 +12,11 @@ every command works in the same terminal you will use for the rest of the tutori
     In a terminal where ROS 2 is *sourced*. If you use the container of the [installation](../../installation/index.md) (Distrobox), enter it first:
 
     ```bash
-    distrobox enter ros2neuro
+    distrobox enter ros2neuro_ppa
     source /opt/ros/jazzy/setup.bash
     ```
 
-    Every new terminal needs the `source` line again. If you built a workspace, also `source install/setup.bash`.
+    The prompt then reads `<user>@ros2neuro`: that is how you know you are inside the container. Every new terminal needs the `source` line again. If you built a workspace, also `source install/setup.bash`.
 
 ## 1. The five ideas
 

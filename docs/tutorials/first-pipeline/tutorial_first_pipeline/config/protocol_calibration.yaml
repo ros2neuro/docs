@@ -1,0 +1,23 @@
+# CALIBRATION: the manager runs the trials, control moves the wheel by itself (autopilot). No classifier.
+/manager:
+    ros__parameters:
+        plugin: ros2neuro::manager::Synchronous
+        event_topic: /neuroevent
+        trials: [10, 10]               # trials of each class, in the order of `classes`
+        shutdown_on_end: true
+        duration.begin: 5000           # ms before the first trial (at least 3000)
+        duration.start: 1000
+        duration.fixation: 2000
+        duration.cue: 1000
+        duration.boom: 1000            # the outcome stays on screen
+        duration.iti: 2000             # pause between trials
+        duration.end: 2000
+
+/control:
+    ros__parameters:
+        plugin: ros2neuro::control::Feedback
+        protocol: calibration
+        event_topic: /neuroevent
+        control_topic: /control_feedback/probabilities
+        duration.feedback_min: 4000    # the wheel moves for a random time between min and max
+        duration.feedback_max: 5500

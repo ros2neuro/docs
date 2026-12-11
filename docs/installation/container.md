@@ -15,6 +15,9 @@ git clone https://github.com/ros2neuro/ppa.git
 docker build -t ros2neuro ppa/docker/
 ```
 
+!!! tip "The `ppa` folder is only for the build"
+    The `ppa` folder you just downloaded is only needed to **build the image**. Once the image is built (with `docker build` here, or with `podman build` in the Distrobox tab below) you can delete it: `rm -rf ppa`.
+
 === "Docker / Podman"
 
     Run the dummy acquisition (no hardware, no window) and look at its data from a second terminal:
@@ -52,7 +55,7 @@ docker build -t ros2neuro ppa/docker/
 
     ```bash
     podman build -t ros2neuro_ppa ppa/docker/                                  # or: docker build ...
-    distrobox create --name ros2neuro_ppa --image localhost/ros2neuro_ppa      # first start takes a minute
+    distrobox create --name ros2neuro_ppa --hostname ros2neuro --image localhost/ros2neuro_ppa      # first start takes a minute
     distrobox enter ros2neuro_ppa
 
     # inside the container
@@ -61,7 +64,13 @@ docker build -t ros2neuro ppa/docker/
     ros2 launch ros2neuro_devel_test feedback_wheel.launch.py
     ```
 
-    A "problem setting up the user ... trying manual addition" message on the first start is normal with older Distrobox
-    versions (tested with 1.4.1). Your home folder is shared with the host: do not `source` another ROS 2 workspace inside the
-    container. Remove it with `distrobox rm -f ros2neuro_ppa`.
+    `--hostname ros2neuro` gives the container the host name `ros2neuro`: inside it the prompt reads `<user>@ros2neuro`, so you
+    always see whether you are in the container or on your computer. The `ppa` folder is no longer needed once the image is built: you can
+    delete it (`rm -rf ppa`).
+
+    **Tested with Distrobox 1.8.2.5**: on a PC with that version the folder is downloaded and the container starts. `--hostname` is a
+    recent option: Distrobox 1.4.1 does not have it (leave it out there: the host name is then built from the name of the container and
+    that of your computer). A "problem setting up the user ... trying manual addition" message on the first start is normal with older Distrobox
+    versions (seen with 1.4.1). Your home folder is shared with the host: do not `source` another ROS 2 workspace inside the
+    container. Remove the container with `distrobox rm -f ros2neuro_ppa`.
 

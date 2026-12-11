@@ -1,0 +1,6 @@
+# What the manager, control and the feedback share, written once ("/**" = every node that loads this file).
+/**:
+    ros__parameters:
+        classes: [773, 771]        # 773 both hands (left of the wheel), 771 both feet (right)
+        rest_mode: none
+        thresholds: [0.7, 0.7]     # one per class

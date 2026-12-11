@@ -1,0 +1,14 @@
+# No hardware: a GDF file is replayed as if it came from an amplifier. The file (acquisition.filename) is given by the launch file.
+/acquisition:
+    ros__parameters:
+        acquisition.plugin: ros2neuro::acquisition::XDFDevice
+        acquisition.reopen: true
+        acquisition.framerate: 16.0
+        acquisition.loop: true                 # start again when the file is over
+        acquisition.sensors.eeg.name: "EEG"
+        acquisition.sensors.eeg.unit: "uV"
+        acquisition.sensors.eeg.type: 1
+        acquisition.sensors.eeg.labels: [Fz, FC3, FC1, FCz, FC2, FC4, C3, C1, Cz, C2, C4, CP3, CP1, CPz, CP2, CP4]
+        acquisition.triggers.tri.name: "TRI"
+        acquisition.triggers.tri.unit: "code"
+        acquisition.triggers.tri.labels: [trigger]

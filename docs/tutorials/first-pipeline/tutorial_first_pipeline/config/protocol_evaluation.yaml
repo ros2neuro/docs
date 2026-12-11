@@ -1,0 +1,23 @@
+# EVALUATION: the same trials, but the classifier moves the wheel. A trial ends on the first threshold reached (Hit / Miss) or on Timeout.
+/manager:
+    ros__parameters:
+        plugin: ros2neuro::manager::Synchronous
+        event_topic: /neuroevent
+        trials: [10, 10]
+        shutdown_on_end: true
+        duration.begin: 5000
+        duration.start: 1000
+        duration.fixation: 2000
+        duration.cue: 1000
+        duration.boom: 1000
+        duration.iti: 2000
+        duration.end: 2000
+
+/control:
+    ros__parameters:
+        plugin: ros2neuro::control::Feedback
+        protocol: evaluation
+        input_topic: /integrated/raw
+        event_topic: /neuroevent
+        control_topic: /control_feedback/probabilities
+        duration.timeout: 10000        # ms of continuous feedback without reaching a threshold

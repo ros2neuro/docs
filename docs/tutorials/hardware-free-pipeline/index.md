@@ -3,6 +3,8 @@
 **Goal.** Start a complete ROS2neuro pipeline on your computer, from the acquisition to the feedback the subject would see, **without an amplifier**. The EEG comes from a GDF file that
 is replayed as if it were live. You will run a calibration, look at what each node publishes, and see where each piece of the [architecture](../../concepts/architecture.md) lives.
 
+It is the **without hardware** path of [Your first full pipeline](../first-pipeline/index.md): first a calibration with your own launch file, then (from section 1) a look inside a ready-made pipeline.
+
 It takes about 10 minutes and needs no code. It is also the quickest way to check that your installation works.
 
 **You will learn**
@@ -13,6 +15,38 @@ It takes about 10 minutes and needs no code. It is also the quickest way to chec
 
 **You need** ROS2neuro [installed](../../installation/index.md) (from apt, or built in a workspace) with the package [`ros2neuro_devel_test`](../../reproducibility/packages/index.md), and a display for the
 feedback window.
+
+## Calibration from a file
+
+[Get the package `tutorial_first_pipeline`](../first-pipeline/hardware/index.md#1-get-the-package), then run the calibration with a recorded file in place of the amplifier:
+
+```bash
+ros2 launch tutorial_first_pipeline calibration.launch.py amplifier:=gdf
+```
+
+The file is `data/test.gdf` of `ros2neuro_devel_test`, replayed as if it were live. After about 20 s the trials start and the wheel moves by itself (about 4 minutes; Ctrl-C to stop). The recording goes to `~/ros2neuro_recordings`.
+
+How the launch file and the YAML files are made is explained step by step in [Calibration](../first-pipeline/hardware/calibration.md): everything is the same, only the acquisition changes:
+
+```yaml title="config/acquisition_gdf.yaml"
+--8<-- "first-pipeline/tutorial_first_pipeline/config/acquisition_gdf.yaml"
+```
+
+### Evaluation and control: what to change
+
+| You want | Run | What differs, and where it is explained |
+|---|---|---|
+| evaluation | `evaluation.launch.py amplifier:=gdf model:=...` | the signal chain, a model, `protocol_evaluation.yaml`: [Evaluation](../first-pipeline/hardware/evaluation.md) |
+| control | `control.launch.py amplifier:=gdf model:=...` | no manager, `protocol_control.yaml`: [Control](../first-pipeline/hardware/control.md) |
+
+A test model that fits the file is in `ros2neuro_devel_test`:
+
+```bash
+MODEL=$(ros2 pkg prefix ros2neuro_devel_test)/share/ros2neuro_devel_test/data/models/gaussian/manifest.yaml
+ros2 launch tutorial_first_pipeline evaluation.launch.py amplifier:=gdf model:=$MODEL
+```
+
+The file does not follow the cues, so Hit, Miss and Timeout only show that the chain works.
 
 ## 1. The plan: what will run
 

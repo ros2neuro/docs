@@ -47,6 +47,22 @@ Tests:   https://github.com/ros2neuro/ros2neuro_devel_test
 ]
 
 
+# whole scripts shown by a page (not part of the zips)
+SCRIPTS = [DEVEL / "simulation" / "matlab" / "simulate_evaluation.m", DEVEL / "simulation" / "python" / "simulate_evaluation.py"]
+
+
+def sync_scripts(check):
+    bad = []
+    for src in SCRIPTS:
+        target = FILES / "simulation" / src.name
+        if not target.is_file() or target.read_bytes() != src.read_bytes():
+            bad.append(f"files/simulation/{src.name}")
+            if not check:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(src.read_bytes())
+    return bad
+
+
 def sources(lang):
     """{relative path: bytes} of the files shown by the page."""
     return {f"{lang['copy']}/{p.name}": p.read_bytes() for p in sorted(lang["src"].glob(lang["pattern"]))}
@@ -95,6 +111,10 @@ def main():
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     failed = False
+    bad = sync_scripts(args.check)
+    if bad:
+        print("out of date:" if args.check else "copied:", *bad, sep="\n  ")
+        failed = args.check
     for lang in LANGS:
         files, zipped, bad = sync(lang, args.check)
         if args.check:

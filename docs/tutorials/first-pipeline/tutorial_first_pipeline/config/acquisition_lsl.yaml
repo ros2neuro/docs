@@ -1,0 +1,15 @@
+# Any amplifier that publishes a Lab Streaming Layer (LSL) stream of type EEG at 512 Hz.
+/acquisition:
+    ros__parameters:
+        acquisition.plugin: ros2neuro::acquisition::LSLDevice
+        acquisition.reopen: true
+        acquisition.stream_type: "EEG"
+        acquisition.stream_name: ""            # "" = the first stream of that type
+        acquisition.framerate: 16.0
+        acquisition.sensors.eeg.enable: true
+        acquisition.sensors.eeg.name: "EEG"
+        # assigned BY POSITION: the order of the channels of your stream
+        acquisition.sensors.eeg.labels: [Fz, FC3, FC1, FCz, FC2, FC4, C3, C1, Cz, C2, C4, CP3, CP1, CPz, CP2, CP4]
+        acquisition.triggers.trigger.enable: true
+        acquisition.triggers.trigger.name: "TRI"
+        acquisition.triggers.trigger.labels: ["TRIG"]     # remove the three trigger lines if the stream has no trigger channel

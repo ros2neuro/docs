@@ -1,0 +1,31 @@
+# The signal chain before the decoder. It MUST be the chain the model was trained with.
+/filters:
+    ros__parameters:
+        filters.chain: [laplacian]
+        filters.laplacian.class: ros2neuro_filters_laplacian/LaplacianFloat
+        filters.laplacian.nchannels: 16
+        filters.laplacian.layout: "0 0 1 0 0; 2 3 4 5 6; 7 8 9 10 11; 12 13 14 15 16"    # where each channel sits on the head
+
+/welch:
+    ros__parameters:
+        processing.plugin: ros2neuro::processing::Welch
+        processing.params.feature: psd
+        processing.params.sensor: EEG
+        processing.params.samplerate: 512
+        processing.params.wlength: 256
+        processing.params.wtype: hamming
+        processing.params.overlap: 128
+        processing.params.buffer: 512                  # 1 s of signal
+        processing.params.frequencies: "4:2:48"
+        processing.params.log: true
+
+/integrator:
+    ros__parameters:
+        input_topic: /classification/prediction
+        output_topic: /integrated/raw
+        event_topic: /neuroevent
+        integrator.name: mi_integrator
+        integrator.type: ros2neuro::integrator::Exponential
+        integrator.params.alpha: 0.98                  # memory: closer to 1 = slower and steadier
+        integrator.rejection: -1.0                     # off
+        integrator.reset_event: 781                    # back to 0.5 when the continuous feedback starts

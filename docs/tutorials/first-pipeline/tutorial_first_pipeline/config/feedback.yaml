@@ -1,0 +1,6 @@
+/feedback:
+    ros__parameters:
+        plugin: ros2neuro::feedback::Wheel
+        control_topic: /control_feedback/probabilities
+        event_topic: /neuroevent
+        window_title: "My BCI"

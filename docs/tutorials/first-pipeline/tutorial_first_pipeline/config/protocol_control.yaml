@@ -1,0 +1,9 @@
+# CONTROL: no trials and no manager. When a class reaches its threshold control resets the integrator and goes on.
+/control:
+    ros__parameters:
+        plugin: ros2neuro::control::Feedback
+        protocol: control
+        input_topic: /integrated/raw
+        reset_service: /reset
+        event_topic: /neuroevent
+        control_topic: /control_feedback/probabilities

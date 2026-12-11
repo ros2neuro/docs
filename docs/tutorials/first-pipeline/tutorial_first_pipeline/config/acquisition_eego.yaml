@@ -1,0 +1,15 @@
+# ANT Neuro eego: 16 EEG channels, 512 Hz, 16 frames per second.
+/acquisition:
+    ros__parameters:
+        acquisition.plugin: ros2neuro::acquisition::EEGODevice
+        acquisition.reopen: true
+        acquisition.samplerate: 512
+        acquisition.framerate: 16.0
+        acquisition.cap: "200"
+        acquisition.sensors.eeg.enable: true
+        acquisition.sensors.eeg.name: EEG
+        # the names of the electrodes IN THE ORDER of the inputs of your cap
+        acquisition.sensors.eeg.labels: [Fz, FC3, FC1, FCz, FC2, FC4, C3, C1, Cz, C2, C4, CP3, CP1, CPz, CP2, CP4]
+        acquisition.sensors.exg.enable: false
+        acquisition.triggers.trigger.enable: true
+        acquisition.triggers.trigger.name: TRI

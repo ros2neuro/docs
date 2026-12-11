@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>tutorial_first_pipeline</name>
+  <version>0.1.0</version>
+  <description>Tutorial: calibration, evaluation and control of a complete ros2neuro BCI, with an amplifier or from a GDF file.</description>
+  <maintainer email="paolo.forin@phd.unipd.it">Paolo Forin</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ros2neuro_acquisition</exec_depend>
+  <exec_depend>ros2neuro_acquisition_xdf</exec_depend>
+  <exec_depend>ros2neuro_devel_test</exec_depend>
+  <exec_depend>ros2neuro_filters</exec_depend>
+  <exec_depend>ros2neuro_filters_laplacian</exec_depend>
+  <exec_depend>ros2neuro_processing</exec_depend>
+  <exec_depend>ros2neuro_processing_spectral</exec_depend>
+  <exec_depend>ros2neuro_decoder</exec_depend>
+  <exec_depend>ros2neuro_decoder_gaussian</exec_depend>
+  <exec_depend>ros2neuro_integrator</exec_depend>
+  <exec_depend>ros2neuro_integrator_exponential</exec_depend>
+  <exec_depend>ros2neuro_recorder</exec_depend>
+  <exec_depend>ros2neuro_recorder_xdf</exec_depend>
+  <exec_depend>ros2neuro_control</exec_depend>
+  <exec_depend>ros2neuro_control_feedback</exec_depend>
+  <exec_depend>ros2neuro_manager</exec_depend>
+  <exec_depend>ros2neuro_manager_synchronous</exec_depend>
+  <exec_depend>ros2neuro_feedback</exec_depend>
+  <exec_depend>ros2neuro_feedback_wheel</exec_depend>
+  <exec_depend>ros2neuro_visualizer</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
